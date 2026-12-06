@@ -4,7 +4,7 @@
 
   // ---- Config: the one place to change where downloads and links point. ----
   const REPO = "garywu000/Sonarc";
-  const DOWNLOAD = `https://github.com/${REPO}/releases/latest`;
+  const DOWNLOAD = `https://github.com/${REPO}/releases/latest/download/Sonarc.dmg`;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+  <channel>
+    <title>Sonarc</title>
+    <link>https://garywu000.github.io/Sonarc/</link>
+    <description>Sonarc updates</description>
+    <language>en</language>
+    <item>
+      <title>Version 0.1.0</title>
+      <pubDate>Sun, 06 Dec 2026 04:35:21 +0000</pubDate>
+      <sparkle:version>1</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>First beta.</p>
+<ul><li>Choose from eight sounds tuned for each audio output.</li><li>Correct your headphones with profiles for about 6,000 models.</li><li>Raise the volume up to 200% with Volume Boost.</li><li>Adjust volume for individual apps.</li><li>Get new versions through automatic updates.</li></ul>]]></description>
+      <enclosure url="https://github.com/garywu000/Sonarc/releases/download/v0.1.0/Sonarc.dmg" length="8012986" type="application/octet-stream" sparkle:edSignature="rRZT3svTOxuziCPY8D+lkv57WkspySaoocKcbWLmdHfbZIr75oOzxUmvaJ1EPctjBGDl/kkrJ1wPQjlID2OMBA=="/>
+    </item>
+  </channel>
+</rss>

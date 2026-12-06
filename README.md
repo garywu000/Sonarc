@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/garywu000/Sonarc/releases/latest"><img alt="Download for Mac" src="https://img.shields.io/badge/Download-for%20Mac-FF7A45?style=for-the-badge&logo=apple&logoColor=white&labelColor=14151B"></a>
+  <a href="https://github.com/garywu000/Sonarc/releases/latest/download/Sonarc.dmg"><img alt="Download for Mac" src="https://img.shields.io/badge/Download-for%20Mac-FF7A45?style=for-the-badge&logo=apple&logoColor=white&labelColor=14151B"></a>
   <a href="https://garywu000.github.io/Sonarc/#listen"><img alt="Hear the difference" src="https://img.shields.io/badge/Listen-Hear%20the%20difference-5AD8F0?style=for-the-badge&labelColor=14151B"></a>
   <img alt="macOS 15 or later" src="https://img.shields.io/badge/macOS-15%2B-A9ADBB?style=for-the-badge&labelColor=14151B">
   <img alt="Free" src="https://img.shields.io/badge/Price-Free-6BD49A?style=for-the-badge&labelColor=14151B">
@@ -71,6 +71,15 @@
   </tr>
 </table>
 
+## Advanced mode
+
+Switch to **Advanced** for full control: a 16-band parametric EQ you can drag on the graph or type into, live over what’s playing. Import any of AutoEq’s headphone corrections, save presets for each output, and compare with the original at matched volume.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/shots/advanced-light.webp">
+  <img alt="Sonarc's Advanced mode: an AutoEq preset for Sony WH-1000XM5 on a live EQ graph with six bands, a level meter and the band table." src="docs/assets/shots/advanced-dark.webp">
+</picture>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/shots/popover-light.webp">
@@ -85,11 +94,13 @@
 
 ## Install
 
-1. [Download the latest `Sonarc.dmg`](https://github.com/garywu000/Sonarc/releases/latest).
+1. [Download `Sonarc.dmg`](https://github.com/garywu000/Sonarc/releases/latest/download/Sonarc.dmg).
 2. Open it and drag **Sonarc** to **Applications**.
 3. Open Sonarc. The welcome plays a short clip so you can hear the difference, then asks for the one permission it needs.
 
-Sonarc keeps itself up to date. It checks for new versions and installs them when you agree.
+> **Beta:** Sonarc isn’t notarized by Apple yet, so the first time you open it macOS says it can’t check it for malicious software. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Sonarc. You only do this once.
+
+Sonarc keeps itself up to date. It checks once a day and installs a new version when you agree, or choose **Check for Updates…** in the Sonarc menu.
 
 **Requirements:** macOS 15 Sequoia or later.
 
