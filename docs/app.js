@@ -91,9 +91,12 @@
   if (shot && !reduceMotion) {
     let ry = 0;
     const apply = () => {
-      const flat = Math.max(0, 8 - scrollY / 40);
-      shot.style.setProperty("--rx", `${flat}deg`);
-      shot.style.setProperty("--ry", `${ry}deg`);
+      const rx = Math.max(0, 8 - scrollY / 40);
+      // The pointer tilt fades out with the scroll tilt, so the shot ends up flat and sharp.
+      const y = ry * (rx / 8);
+      shot.style.setProperty("--rx", `${rx}deg`);
+      shot.style.setProperty("--ry", `${y}deg`);
+      shot.classList.toggle("flat", rx === 0);
     };
     addEventListener("pointermove", e => { ry = (e.clientX / innerWidth - 0.5) * 5; apply(); }, { passive: true });
     addEventListener("scroll", apply, { passive: true });
@@ -336,6 +339,182 @@
       $$("[data-co]", detail).forEach(b => b.addEventListener("click", () => { curveOutput = b.dataset.co; render(); }));
     }
     render();
+  }
+
+  // ---- Auto in action: the app's own wording, Auto's real blend curves and effect amounts ----
+  const autoApps = $("#autoApps");
+  if (autoApps) {
+    const moments = [
+      { id: "spotify", app: "Spotify", what: "Music app", glyph: "♫", tint: "#1ED760", intent: "music",
+        why: "Spotify is a music app, so Auto uses the Music sound." },
+      { id: "zoom", app: "Zoom", what: "Call", glyph: "☎", tint: "#4C8DFF", intent: "speech",
+        why: "Zoom is a calling app, so Auto uses the Voice sound." },
+      { id: "podcasts", app: "Podcasts", what: "Podcast app", glyph: "◉", tint: "#B36BFF", intent: "speech",
+        why: "Podcasts is a podcast and audiobook app, so Auto uses the Voice sound." },
+      { id: "tv", app: "TV", what: "Film", glyph: "▶", tint: "#E6E8EE", intent: "cinema",
+        why: "TV is a video app, so Auto uses the Movie sound." },
+      { id: "steam", app: "Steam", what: "Game", glyph: "◆", tint: "#6FA8DC", intent: "game",
+        why: "Steam is a game, so Auto uses the Game sound." },
+      { id: "safari-pod", app: "Safari", what: "A podcast on the web", glyph: "◎", tint: "#5AD8F0", intent: "speech", byEar: true,
+        why: "Sounds like speech in Safari. Auto follows as it changes." },
+      { id: "chrome-music", app: "Chrome", what: "A music video", glyph: "◎", tint: "#FFC468", intent: "music", byEar: true,
+        why: "Sounds like music in Chrome. Auto follows as it changes." },
+      { id: "logic", app: "Logic Pro", what: "Pro audio app", glyph: "▤", tint: "#A9ADBB", intent: null,
+        why: "Logic Pro is playing, so Sonarc stays out of the way." },
+    ];
+    const titles = { music: "Music", speech: "Voice", cinema: "Movie", game: "Game" };
+    const effectNames = [
+      ["dialogue", "Dialogue lift"], ["leveler", "Leveler"], ["immersive", "Surround"], ["virtualBass", "Bass for small speakers"],
+      ["space", "Space"], ["room", "Room"], ["crossfeed", "Speaker-like headphones"], ["punch", "Punch"],
+      ["fidelity", "Detail"], ["loudness", "Loudness"], ["width", "Width"],
+    ];
+    let data = null, pick = "spotify", out = "speakers", shown = null, anim = 0;
+    moments.forEach(m => {
+      const b = document.createElement("button");
+      b.className = "auto-app"; b.setAttribute("role", "radio"); b.dataset.id = m.id; b.style.setProperty("--tint", m.tint);
+      b.innerHTML = `<span class="glyph" aria-hidden="true">${m.glyph}</span><span><strong>${m.app}</strong><small>${m.what}</small></span>${m.byEar ? '<em>by ear</em>' : ""}`;
+      b.addEventListener("click", () => { pick = m.id; render(); });
+      autoApps.appendChild(b);
+    });
+    $$("[data-ao]").forEach(b => b.addEventListener("click", () => {
+      out = b.dataset.ao; $$("[data-ao]").forEach(x => x.setAttribute("aria-checked", String(x === b))); render();
+    }));
+    fetch("assets/curves.json").then(r => r.json()).then(j => { data = j; render(); }).catch(() => {});
+
+    const svg = $("#autoCurve"), pad = 8;
+    let W = 820, H = 190;
+    function draw(vals, tint) {
+      // Drawn at its on-screen width, so the labels stay readable on phones.
+      W = Math.round(svg.clientWidth || 820); H = Math.round(Math.max(130, W * 0.23));
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const hz = data.hz, n = vals.length;
+      const x = i => pad + i / (n - 1) * (W - pad * 2);
+      const y = db => H / 2 - Math.max(-12, Math.min(12, db)) / 12 * (H / 2 - pad);
+      const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+      const grid = [100, 1000, 10000].map(f => {
+        const i = hz.findIndex(h => h >= f);
+        return `<line x1="${x(i)}" x2="${x(i)}" y1="0" y2="${H}" stroke="rgba(255,255,255,0.06)"/><text x="${x(i) + 4}" y="${H - 5}" fill="#7A7E8C" font-size="10">${f >= 1000 ? f / 1000 + "k" : f}</text>`;
+      }).join("");
+      svg.innerHTML = `<defs><linearGradient id="acf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${tint}" stop-opacity=".3"/><stop offset="1" stop-color="${tint}" stop-opacity="0"/></linearGradient></defs>
+        ${grid}<line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 5"/>
+        <text x="${W - 4}" y="12" text-anchor="end" fill="#7A7E8C" font-size="10">+12 dB</text>
+        <polygon points="${pts} ${W - pad},${H / 2} ${pad},${H / 2}" fill="url(#acf)"/>
+        <polyline points="${pts}" fill="none" stroke="${tint}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }
+    function render() {
+      const m = moments.find(x => x.id === pick);
+      $$(".auto-app", autoApps).forEach(b => b.setAttribute("aria-checked", String(b.dataset.id === pick)));
+      $("#autoNow").textContent = m.intent ? `${titles[m.intent]} · ${m.byEar ? "by ear in " : ""}${m.app}` : `Original · ${m.app}`;
+      $("#autoWhy").textContent = m.why;
+      if (!data) return;
+      const tint = m.intent === "speech" ? "#5AD8F0" : m.intent === "cinema" ? "#B58CFF" : m.intent === "game" ? "#6BD49A" : m.intent ? "#FFA94D" : "#A9ADBB";
+      const target = m.intent ? data.curves[`auto-${m.intent}`][out] : data.hz.map(() => 0);
+      const from = shown || target.map(() => 0);
+      // Glide like Auto does (shortened for the page).
+      cancelAnimationFrame(anim);
+      const t0 = performance.now(), dur = reduceMotion ? 0 : 650;
+      const step = now => {
+        const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
+        shown = from.map((v, i) => v + (target[i] - v) * e);
+        draw(shown, tint);
+        if (k < 1) anim = requestAnimationFrame(step);
+      };
+      anim = requestAnimationFrame(step);
+      const amounts = m.intent ? data.autoEnhancements[m.intent][out] : {};
+      const rows = effectNames.filter(([k]) => Math.abs(amounts[k] || 0) >= 0.05);
+      $("#autoMeters").innerHTML = rows.length
+        ? rows.map(([k, label]) => {
+            const v = amounts[k], pct = Math.round(Math.abs(v) * 100);
+            return `<div class="meter"><span>${label}${v < 0 ? " (narrower)" : ""}</span><i><b style="width:${pct}%;background:${tint}"></b></i></div>`;
+          }).join("")
+        : `<p class="muted">No effects: your audio plays exactly as the app makes it.</p>`;
+    }
+    render();
+  }
+
+  // ---- Headphone finder: every model in Sonarc's library, with the correction it applies ----
+  const hpInput = $("#hpInput");
+  if (hpInput) {
+    let lib = null, loading = null, active = -1, matches = [];
+    const list = $("#hpList"), result = $("#hpResult"), chips = $("#hpChips");
+    const popular = ["Apple AirPods Pro 2 (ANC mode)", "Apple AirPods Max", "Sony WH-1000XM5", "Bose QuietComfort Ultra Headphones", "Sennheiser HD 600", "Beats Studio Pro"];
+    const norm = t => t.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
+    function ensure() {
+      loading = loading || fetch("assets/headphones.json").then(r => r.json()).then(j => {
+        lib = j;
+        lib.models.forEach(m => { m.key = norm([m[0], ...(m[3] || [])].join(" ")); });
+        $("#hpCount").textContent = lib.models.length.toLocaleString("en-US");
+        return lib;
+      });
+      return loading;
+    }
+    popular.forEach(name => {
+      const b = document.createElement("button");
+      b.className = "hp-chip"; b.textContent = name.replace(/^Apple /, "").replace(/ Headphones$/, "");
+      b.addEventListener("click", async () => {
+        await ensure();
+        const m = lib.models.find(x => x[0] === name) || lib.models.find(x => x.key.includes(norm(name)));
+        hpInput.value = m ? m[0] : name; close(); if (m) show(m); else search();
+      });
+      chips.appendChild(b);
+    });
+    function search() {
+      const q = norm(hpInput.value);
+      if (!lib || q.length < 2) { close(); return; }
+      const words = q.split(" ");
+      matches = lib.models.filter(m => words.every(w => m.key.includes(w)))
+        .sort((a, b) => (a.key.startsWith(q) ? 0 : 1) - (b.key.startsWith(q) ? 0 : 1) || a[0].length - b[0].length)
+        .slice(0, 8);
+      active = matches.length ? 0 : -1;
+      list.hidden = false; hpInput.setAttribute("aria-expanded", "true");
+      list.innerHTML = matches.length
+        ? matches.map((m, i) => `<li role="option" id="hp-${i}" aria-selected="${i === active}" data-i="${i}">${esc(m[0])}<span>${m[1] === "e" ? "Earbuds" : "Headphones"}</span></li>`).join("")
+        : `<li class="none">No exact match. Sonarc can use a similar model; pick it under Devices.</li>`;
+      hpInput.setAttribute("aria-activedescendant", active >= 0 ? `hp-${active}` : "");
+    }
+    function close() { list.hidden = true; hpInput.setAttribute("aria-expanded", "false"); }
+    function esc(t) { return t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+    function show(m) {
+      const hz = lib.hz, vals = [...m[2]].map(c => lib.alphabet.indexOf(c) / 2 - 12);
+      const W = Math.round(result.clientWidth || 900), H = Math.round(Math.max(140, W * 0.22)), pad = 8, n = vals.length;
+      const x = i => pad + i / (n - 1) * (W - pad * 2);
+      const y = db => H / 2 - db / 12 * (H / 2 - pad);
+      const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+      const grid = [100, 1000, 10000].map(f => {
+        const i = hz.findIndex(h => h >= f);
+        return `<line x1="${x(i)}" x2="${x(i)}" y1="0" y2="${H}" stroke="rgba(255,255,255,0.06)"/><text x="${x(i) + 4}" y="${H - 5}" fill="#7A7E8C" font-size="10">${f >= 1000 ? f / 1000 + "k" : f}</text>`;
+      }).join("");
+      // Bass: 20–150 Hz; treble: above about 4 kHz.
+      const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+      const lo = avg(vals.filter((_, i) => hz[i] <= 150)), hi = avg(vals.filter((_, i) => hz[i] >= 4000));
+      const gist = [lo > 1.5 ? "adds bass" : lo < -1.5 ? "tames the bass" : null, hi > 1.5 ? "brings out detail" : hi < -1.5 ? "softens the treble" : null]
+        .filter(Boolean).join(" and ") || "makes small corrections";
+      result.innerHTML = `<div class="hp-meta"><h3>${esc(m[0])}</h3><p><span class="ok">✓ In the library</span> · ${m[1] === "e" ? "Earbuds" : "Headphones"} · On these, Sonarc ${gist}.</p></div>
+        <svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Correction curve for ${esc(m[0])}">
+          <defs><linearGradient id="hpf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5AD8F0" stop-opacity=".28"/><stop offset="1" stop-color="#5AD8F0" stop-opacity="0"/></linearGradient></defs>
+          ${grid}<line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 5"/>
+          <text x="${W - 4}" y="12" text-anchor="end" fill="#7A7E8C" font-size="10">+12 dB</text>
+          <polygon points="${pts} ${W - pad},${H / 2} ${pad},${H / 2}" fill="url(#hpf)"/>
+          <polyline points="${pts}" fill="none" stroke="#5AD8F0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <p class="fine-note">The correction Sonarc applies, 20 Hz–20 kHz. It evens out the measured response toward a neutral target; your sound choice goes on top.</p>`;
+    }
+    hpInput.addEventListener("focus", ensure, { once: true });
+    hpInput.addEventListener("input", async () => { await ensure(); search(); });
+    hpInput.addEventListener("keydown", e => {
+      if (list.hidden || !matches.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault(); active = (active + (e.key === "ArrowDown" ? 1 : -1) + matches.length) % matches.length;
+        $$("[role=option]", list).forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
+        hpInput.setAttribute("aria-activedescendant", `hp-${active}`);
+      } else if (e.key === "Enter" && active >= 0) {
+        e.preventDefault(); hpInput.value = matches[active][0]; close(); show(matches[active]);
+      } else if (e.key === "Escape") close();
+    });
+    list.addEventListener("mousedown", e => {
+      const li = e.target.closest("[data-i]"); if (!li) return;
+      e.preventDefault(); const m = matches[+li.dataset.i]; hpInput.value = m[0]; close(); show(m);
+    });
+    hpInput.addEventListener("blur", () => setTimeout(close, 100));
   }
 
   // ---- Gallery ----

@@ -26,8 +26,9 @@
     <nav aria-label="Sections">
       <a href="#listen">Listen</a>
       <a href="#sounds">Sounds</a>
+      <a href="#auto">Auto</a>
+      <a href="#headphones">Headphones</a>
       <a href="#features">Features</a>
-      <a href="#privacy">Privacy</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-primary btn-small" data-download href="#">Download</a>
@@ -54,7 +55,7 @@
         <p class="fine reveal">macOS 15 Sequoia or later · No audio driver to install · <a data-repo-link href="#">GitHub</a></p>
       </div>
       <div class="hero-shot reveal" id="heroShot">
-        <img src="assets/shots/easy-dark.webp" alt="Sonarc's Sound window: Auto selected for MacBook Pro Speakers, with eight sounds, Adjust, Mac Volume, Volume Boost and per-app volume." width="1600" height="1192">
+        <img src="assets/shots/easy-dark.webp" alt="Sonarc's Sound window: Auto selected for MacBook Pro Speakers, with eight sounds, Adjust, Mac Volume, Volume Boost and per-app volume." width="2200" height="1640">
       </div>
     </section>
 
@@ -112,6 +113,55 @@
       <div class="sound-detail panel reveal" id="soundDetail" role="tabpanel" aria-live="polite"></div>
     </section>
 
+    <!-- Auto -->
+    <section class="section" id="auto">
+      <div class="section-head reveal">
+        <p class="label">Auto</p>
+        <h2>It knows what you’re listening to.</h2>
+        <p>Auto picks the sound from the app that’s playing, and listens when it’s a browser. Pick a moment to see what it does.</p>
+      </div>
+      <div class="auto-demo reveal">
+        <div class="auto-apps" id="autoApps" role="radiogroup" aria-label="What’s playing"></div>
+        <div class="auto-panel panel" id="autoPanel" aria-live="polite">
+          <div class="auto-head">
+            <div>
+              <p class="auto-now" id="autoNow">Music · Spotify</p>
+              <p class="auto-why" id="autoWhy"></p>
+            </div>
+            <div class="seg seg-small" role="radiogroup" aria-label="Output">
+              <button role="radio" aria-checked="true" data-ao="speakers">MacBook speakers</button>
+              <button role="radio" aria-checked="false" data-ao="headphones">Earbuds</button>
+            </div>
+          </div>
+          <svg class="curve auto-curve" id="autoCurve" viewBox="0 0 820 190" role="img" aria-label="Tone curve"></svg>
+          <div class="auto-meters" id="autoMeters"></div>
+          <p class="fine-note">Tone curve ±12 dB, 30 Hz–18 kHz, and effect amounts, straight from Sonarc’s Auto. It glides between sounds over a couple of seconds, so you never hear a jump.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Headphones -->
+    <section class="section" id="headphones">
+      <div class="section-head reveal">
+        <p class="label">Headphone correction</p>
+        <h2>Are your headphones in the library?</h2>
+        <p>Sonarc recognises <strong id="hpCount">about 6,000</strong> headphone and earbud models by name and evens out their sound. Search for yours.</p>
+      </div>
+      <div class="hp panel reveal" id="hpFinder">
+        <div class="hp-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="hpInput" type="search" placeholder="Try “AirPods Pro”, “WH-1000XM5” or “HD 600”" autocomplete="off" spellcheck="false"
+                 role="combobox" aria-expanded="false" aria-controls="hpList" aria-autocomplete="list" aria-label="Search headphone models">
+        </div>
+        <div class="hp-chips" id="hpChips" aria-label="Popular models"></div>
+        <ul class="hp-list" id="hpList" role="listbox" aria-label="Matching models" hidden></ul>
+        <div class="hp-result" id="hpResult" aria-live="polite">
+          <p class="hp-empty">Pick a model to see the correction Sonarc applies.</p>
+        </div>
+        <p class="fine-note" id="hpAttribution">Measurements from the AutoEq project (MIT License): oratory1990, crinacle, Rtings and other contributors.</p>
+      </div>
+    </section>
+
     <!-- Features -->
     <section class="section" id="features">
       <div class="section-head reveal">
@@ -124,7 +174,7 @@
             <h3>Auto</h3>
             <p>Sonarc knows what’s playing. Spotify gets Music, Zoom gets Voice, a film gets Movie. In a browser it listens to tell them apart, and it glides between sounds so you never hear a jump.</p>
           </div>
-          <img src="assets/shots/crop-auto.webp" alt="" loading="lazy" class="card-shot">
+          <img src="assets/shots/crop-auto.webp" alt="" loading="lazy" class="card-shot" width="1630" height="570">
         </article>
         <article class="card reveal">
           <div class="card-icon" style="--tint: var(--data)"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z"/></svg></div>
@@ -151,7 +201,7 @@
             <h3>Advanced, when you want it</h3>
             <p>A full parametric EQ with up to 16 bands, AutoEq import, presets for each output and a live level meter. Switch back to Easy anytime.</p>
           </div>
-          <img src="assets/shots/crop-advanced.webp" alt="" loading="lazy" class="card-shot">
+          <img src="assets/shots/crop-advanced.webp" alt="" loading="lazy" class="card-shot" width="1860" height="910">
         </article>
         <article class="card reveal">
           <div class="card-icon" style="--tint: #6BD49A"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
