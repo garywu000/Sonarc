@@ -1,0 +1,15 @@
+name: Idea or request
+description: A feature, a sound, or support for your headphones.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Sonarc to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      description: When you'd use it, and what you do today instead.

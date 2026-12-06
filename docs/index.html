@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonarc — Better sound for everything your Mac plays</title>
+  <meta name="description" content="Sonarc is a free menu bar app that makes your Mac sound better: sounds tuned for your speakers or headphones, Auto mode, headphone correction, Volume Boost and per-app volume. Private, on your Mac.">
+  <meta name="theme-color" content="#0A0B0F">
+  <meta property="og:title" content="Sonarc — Better sound for everything your Mac plays">
+  <meta property="og:description" content="Free for macOS. Sounds tuned for your output, Auto mode, headphone correction, Volume Boost and per-app volume.">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Sonarc home">
+      <img src="assets/icon-256.png" alt="" width="28" height="28">
+      <span>Sonarc</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#listen">Listen</a>
+      <a href="#sounds">Sounds</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-small" data-download href="#">Download</a>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <canvas class="sonar" id="sonar" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-mark reveal">
+          <img src="assets/icon-512.png" alt="Sonarc app icon" width="132" height="132">
+        </div>
+        <p class="eyebrow reveal">Free for macOS</p>
+        <h1 class="reveal">Better sound for everything<br>your Mac plays.</h1>
+        <p class="lede reveal">Sonarc tunes every app to the speakers or headphones you’re using. Music, movies and calls come through fuller, clearer and louder, right from the menu bar.</p>
+        <div class="cta reveal">
+          <a class="btn btn-primary" data-download href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+            Download for Mac
+          </a>
+          <a class="btn btn-ghost" href="#listen">Hear the difference</a>
+        </div>
+        <p class="fine reveal">macOS 15 Sequoia or later · No audio driver to install · <a data-repo-link href="#">GitHub</a></p>
+      </div>
+      <div class="hero-shot reveal" id="heroShot">
+        <img src="assets/shots/easy-dark.webp" alt="Sonarc's Sound window: Auto selected for MacBook Pro Speakers, with eight sounds, Adjust, Mac Volume, Volume Boost and per-app volume." width="1600" height="1192">
+      </div>
+    </section>
+
+    <!-- Listen -->
+    <section class="section" id="listen">
+      <div class="section-head reveal">
+        <p class="label">Listen</p>
+        <h2>Hear the difference.</h2>
+        <p>The same clip, processed by Sonarc’s real sound engine. Flip between Original and Sonarc while it plays. Headphones or your Mac’s speakers work best.</p>
+      </div>
+
+      <div class="player panel reveal" id="player">
+        <div class="player-top">
+          <div class="seg" role="radiogroup" aria-label="Tuned for">
+            <button role="radio" aria-checked="true" data-output="speakers">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H4zM2 19h20"/></svg>MacBook speakers
+            </button>
+            <button role="radio" aria-checked="false" data-output="headphones">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z"/></svg>Headphones
+            </button>
+          </div>
+          <p class="player-sound" id="playerSound">Sound: <strong>Bass Boost</strong></p>
+        </div>
+
+        <div class="field">
+          <canvas id="field" aria-hidden="true"></canvas>
+          <div class="field-labels" aria-hidden="true"><span>Bass</span><span>Detail</span></div>
+          <button class="play" id="play" aria-label="Play">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <p class="field-state" id="fieldState" aria-live="polite">Press play</p>
+        </div>
+
+        <div class="ab">
+          <div class="ab-switch" role="radiogroup" aria-label="Version">
+            <span class="ab-thumb" aria-hidden="true"></span>
+            <button role="radio" aria-checked="true" data-version="original">Original</button>
+            <button role="radio" aria-checked="false" data-version="sonarc">Sonarc</button>
+          </div>
+          <span class="key" aria-hidden="true">Space</span>
+        </div>
+        <p class="player-note" id="playerNote">Plays the clip as Sonarc processes it for MacBook speakers. On headphones, choose Headphones.</p>
+      </div>
+    </section>
+
+    <!-- Sounds -->
+    <section class="section" id="sounds">
+      <div class="section-head reveal">
+        <p class="label">Sounds</p>
+        <h2>Eight sounds. Each one tuned for your output.</h2>
+        <p>Pick a sound once. Sonarc tunes it for laptop speakers, earbuds, headphones or external speakers, and remembers your choice for each output.</p>
+      </div>
+      <div class="sounds reveal" id="soundGrid" role="tablist" aria-label="Sounds"></div>
+      <div class="sound-detail panel reveal" id="soundDetail" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <p class="label">Features</p>
+        <h2>Everything your Mac’s sound was missing.</h2>
+      </div>
+      <div class="bento">
+        <article class="card card-wide reveal">
+          <div class="card-text">
+            <h3>Auto</h3>
+            <p>Sonarc knows what’s playing. Spotify gets Music, Zoom gets Voice, a film gets Movie. In a browser it listens to tell them apart, and it glides between sounds so you never hear a jump.</p>
+          </div>
+          <img src="assets/shots/crop-auto.webp" alt="" loading="lazy" class="card-shot">
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" style="--tint: var(--data)"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z"/></svg></div>
+          <h3>Headphone correction</h3>
+          <p>About 6,000 measured headphone models. Sonarc recognises yours by name and evens out its sound.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" style="--tint: #B58CFF"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div>
+          <h3>Immersive</h3>
+          <p>3D surround-style sound from ordinary stereo. Voices stay centred; the room opens up around you.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" style="--tint: #FF6A5C"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></div>
+          <h3>Volume Boost</h3>
+          <p>Up to 200% for quiet videos and calls. It lifts the quiet parts first, so loud ones don’t crackle.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" style="--tint: var(--accent)"><svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="16" r="2"/></svg></div>
+          <h3>Volume per app</h3>
+          <p>Make Zoom louder than Spotify, or mute one app. 0–200% for each, from the menu bar.</p>
+        </article>
+        <article class="card card-wide reveal">
+          <div class="card-text">
+            <h3>Advanced, when you want it</h3>
+            <p>A full parametric EQ with up to 16 bands, AutoEq import, presets for each output and a live level meter. Switch back to Easy anytime.</p>
+          </div>
+          <img src="assets/shots/crop-advanced.webp" alt="" loading="lazy" class="card-shot">
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" style="--tint: #6BD49A"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+          <h3>Compare instantly</h3>
+          <p>Hold Compare to hear the original. Switch your output, Mac volume and sound in one place.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+      <div class="section-head reveal">
+        <p class="label">Take a look</p>
+        <h2>Designed for the menu bar.</h2>
+      </div>
+      <div class="gallery reveal">
+        <div class="gallery-bar">
+          <div class="tabs" role="tablist" aria-label="Screens">
+            <button role="tab" aria-selected="true" data-shot="easy">Sound</button>
+            <button role="tab" aria-selected="false" data-shot="popover">Menu bar</button>
+            <button role="tab" aria-selected="false" data-shot="advanced">Advanced</button>
+            <button role="tab" aria-selected="false" data-shot="welcome">Welcome</button>
+          </div>
+          <div class="seg seg-small" role="radiogroup" aria-label="Appearance">
+            <button role="radio" aria-checked="true" data-theme="dark">Dark</button>
+            <button role="radio" aria-checked="false" data-theme="light">Light</button>
+          </div>
+        </div>
+        <figure class="gallery-frame">
+          <img id="galleryImg" src="assets/shots/easy-dark.webp" alt="" loading="lazy">
+          <figcaption id="galleryCaption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section" id="privacy">
+      <div class="privacy panel reveal">
+        <div class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div>
+          <p class="label">Privacy</p>
+          <h2>Your sound never leaves your Mac.</h2>
+          <p>Sonarc shapes your Mac’s audio in real time as it plays. It never records, saves or sends it anywhere, and it has no accounts and no tracking.</p>
+          <p class="muted">macOS calls the permission Sonarc needs <em>System Audio Recording</em>. That permission is how any app reaches the sound your Mac plays. Sonarc uses it only to process the sound on its way to your speakers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <p class="label">FAQ</p>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Is Sonarc really free?</summary>
+          <p>Yes. Download it, use every feature, no account.</p>
+        </details>
+        <details>
+          <summary>Do I need to install an audio driver?</summary>
+          <p>No. Sonarc uses macOS’s built-in audio capture, so there’s nothing to install beyond the app, and nothing to remove if you stop using it.</p>
+        </details>
+        <details>
+          <summary>Which Macs does it work on?</summary>
+          <p>Any Mac running macOS 15 Sequoia or later. It works with built-in speakers, AirPods and other Bluetooth headphones, wired headphones, displays and external speakers.</p>
+        </details>
+        <details>
+          <summary>Will it affect calls?</summary>
+          <p>Auto gives calls the Voice sound for clearer speech. When Bluetooth headphones switch to call mode, Sonarc pauses and picks up again after the call.</p>
+        </details>
+        <details>
+          <summary>How do I get updates?</summary>
+          <p>Sonarc checks for updates and installs them for you. New versions are also on the GitHub releases page.</p>
+        </details>
+        <details>
+          <summary>Where do I report a problem or suggest a feature?</summary>
+          <p>Open an issue on <a data-repo-link data-path="/issues" href="#">GitHub</a>. A short note on your Mac and your speakers or headphones helps.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final">
+      <div class="final-inner reveal">
+        <img src="assets/icon-256.png" alt="" width="88" height="88">
+        <h2>Make your Mac sound the way it should.</h2>
+        <a class="btn btn-primary" data-download href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+          Download Sonarc
+        </a>
+        <p class="fine">Free · macOS 15 Sequoia or later</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><img src="assets/mark.svg" alt="" width="18" height="20"> Sonarc</div>
+    <nav aria-label="Footer">
+      <a data-repo-link data-path="/releases" href="#">Releases</a>
+      <a data-repo-link data-path="/issues" href="#">Report an issue</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+    <p class="muted">© 2026 Sonarc</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

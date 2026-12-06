@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Privacy policy
+    url: https://garywu000.github.io/Sonarc/privacy.html
+    about: What Sonarc keeps and sends (nothing about your audio).
