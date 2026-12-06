@@ -6,6 +6,16 @@
     <description>Sonarc updates</description>
     <language>en</language>
     <item>
+      <title>Version 0.1.1</title>
+      <pubDate>Sun, 06 Dec 2026 22:26:15 +0000</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Fixes for the menu bar panel.</p>
+<ul><li>The panel now stays attached to the menu bar when apps start or stop playing.</li><li>Apps show their real names in the Apps list, for example QQ音乐 instead of “qqmusicmac”.</li></ul>]]></description>
+      <enclosure url="https://github.com/garywu000/Sonarc/releases/download/v0.1.1/Sonarc.dmg" length="8037562" type="application/octet-stream" sparkle:edSignature="AxCV7A9R8IBP39W8BsG2y1ksWBHWdpIoJQHHY/oq4R9X54lMKK/dXKXsZCmiPTiBC1MZzlkx0u0JdjQYH+DxDg=="/>
+    </item>
+    <item>
       <title>Version 0.1.0</title>
       <pubDate>Sun, 06 Dec 2026 04:35:21 +0000</pubDate>
       <sparkle:version>1</sparkle:version>
