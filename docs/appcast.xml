@@ -6,6 +6,16 @@
     <description>Sonarc updates</description>
     <language>en</language>
     <item>
+      <title>Version 0.1.2</title>
+      <pubDate>Mon, 07 Dec 2026 15:27:41 +0000</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Updates now install by themselves, plus My Sounds and keyboard shortcuts.</p>
+<ul><li>Sonarc now installs updates automatically when nothing is playing. You can turn this off in Settings.</li><li>Save a sound you&#x27;ve adjusted as a My Sound, and fine-tune its Clarity, Space and Punch.</li><li>Use shortcuts from any app: turn Sonarc on or off, compare, change the sound and adjust Volume Boost. Change them in Settings.</li><li>The menu bar panel no longer floats below the menu bar.</li></ul>]]></description>
+      <enclosure url="https://github.com/garywu000/Sonarc/releases/download/v0.1.2/Sonarc.dmg" length="8397498" type="application/octet-stream" sparkle:edSignature="0UY/chQGzeacWAAc0GVSPtQoudK5latiPhqFqnqnZWQt3GlF3vj3EDzxiQbHSCfFFiRTt/PfL1ceF3RIrEIVCQ=="/>
+    </item>
+    <item>
       <title>Version 0.1.1</title>
       <pubDate>Sun, 06 Dec 2026 22:26:15 +0000</pubDate>
       <sparkle:version>2</sparkle:version>
